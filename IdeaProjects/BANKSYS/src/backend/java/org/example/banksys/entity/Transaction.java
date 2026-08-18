@@ -13,7 +13,7 @@ public class Transaction {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "transaction_reference", nullable = false)
+    @Column(name = "transaction_reference", nullable = false, unique = false)
     private String transactionReference;
 
     @Column(name = "account_number", nullable = false)
