@@ -14,9 +14,11 @@ import java.util.List;
 public class AccountService {
 
     private final AccountRepository accountRepository;
+    private final TransactionService transactionService;
 
-    public AccountService(AccountRepository accountRepository) {
+    public AccountService(AccountRepository accountRepository, TransactionService transactionService) {
         this.accountRepository = accountRepository;
+        this.transactionService = transactionService;
     }
 
     @Transactional
@@ -60,7 +62,12 @@ public class AccountService {
         account.setCreatedAt(LocalDateTime.now());
 
         // Save to database
-        return accountRepository.save(account);
+        Account savedAccount = accountRepository.save(account);
+
+        // Record initial deposit in transaction history if applicable
+        transactionService.recordInitialDeposit(savedAccount);
+
+        return savedAccount;
     }
 
     @Transactional(readOnly = true)
