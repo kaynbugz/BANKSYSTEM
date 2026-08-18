@@ -24,27 +24,22 @@ public class AccountService {
     @Transactional
     public Account createAccount(CreateAccountRequestDTO request) {
 
-        // Validate account number presence
         if (request.getAccountNumber() == null) {
             throw new IllegalArgumentException("Account number is required.");
         }
 
-        // Validate account number uniqueness
         if (accountRepository.existsById(request.getAccountNumber())) {
             throw new IllegalArgumentException("Account number " + request.getAccountNumber() + " already exists. Please choose a unique account number.");
         }
 
-        // Validate account holder name
         if (request.getAccountHolderName() == null || request.getAccountHolderName().trim().isEmpty()) {
             throw new IllegalArgumentException("Account holder name must not be empty.");
         }
 
-        // Validate password
         if (request.getPassword() == null || request.getPassword().trim().isEmpty()) {
             throw new IllegalArgumentException("Password is required.");
         }
 
-        // Validate initial deposit
         if (request.getInitialDeposit() == null) {
             throw new IllegalArgumentException("Initial deposit is required.");
         }
@@ -53,7 +48,6 @@ public class AccountService {
             throw new IllegalArgumentException("Initial deposit must be zero or greater.");
         }
 
-        // Create entity and populate fields
         Account account = new Account();
         account.setAccountNumber(request.getAccountNumber());
         account.setAccountHolderName(request.getAccountHolderName().trim());
@@ -61,10 +55,8 @@ public class AccountService {
         account.setInitialDeposit(request.getInitialDeposit());
         account.setCreatedAt(LocalDateTime.now());
 
-        // Save to database
         Account savedAccount = accountRepository.save(account);
 
-        // Record initial deposit in transaction history if applicable
         transactionService.recordInitialDeposit(savedAccount);
 
         return savedAccount;
@@ -105,4 +97,3 @@ public class AccountService {
         return accountRepository.findAll();
     }
 }
-

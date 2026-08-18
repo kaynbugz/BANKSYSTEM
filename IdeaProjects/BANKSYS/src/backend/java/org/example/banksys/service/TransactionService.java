@@ -58,11 +58,9 @@ public class TransactionService {
         BigDecimal currentBalance = account.getInitialDeposit() != null ? account.getInitialDeposit() : BigDecimal.ZERO;
         BigDecimal newBalance = currentBalance.add(dto.getAmount());
 
-        // Update account balance
         account.setInitialDeposit(newBalance);
         accountRepository.save(account);
 
-        // Record transaction
         Transaction transaction = new Transaction();
         transaction.setTransactionReference(generateReference());
         transaction.setAccountNumber(account.getAccountNumber());
@@ -95,11 +93,9 @@ public class TransactionService {
 
         BigDecimal newBalance = currentBalance.subtract(dto.getAmount());
 
-        // Update account balance
         account.setInitialDeposit(newBalance);
         accountRepository.save(account);
 
-        // Record transaction
         Transaction transaction = new Transaction();
         transaction.setTransactionReference(generateReference());
         transaction.setAccountNumber(account.getAccountNumber());
@@ -149,7 +145,6 @@ public class TransactionService {
 
         String reference = generateReference();
 
-        // Record transaction for source account
         Transaction sourceTxn = new Transaction();
         sourceTxn.setTransactionReference(reference);
         sourceTxn.setAccountNumber(fromAccount.getAccountNumber());
@@ -160,7 +155,6 @@ public class TransactionService {
         sourceTxn.setCreatedAt(LocalDateTime.now());
         transactionRepository.save(sourceTxn);
 
-        // Record transaction for destination account
         Transaction destTxn = new Transaction();
         destTxn.setTransactionReference(reference);
         destTxn.setAccountNumber(toAccount.getAccountNumber());

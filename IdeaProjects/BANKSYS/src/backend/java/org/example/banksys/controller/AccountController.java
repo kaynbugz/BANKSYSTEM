@@ -30,7 +30,6 @@ public class AccountController {
         try {
             Account account = accountService.createAccount(request);
 
-            // Return response object (avoid leaking password if necessary, or return created account info)
             Map<String, Object> response = new HashMap<>();
             response.put("accountNumber", account.getAccountNumber());
             response.put("accountHolderName", account.getAccountHolderName());
